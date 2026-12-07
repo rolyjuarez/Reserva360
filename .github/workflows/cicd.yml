@@ -78,6 +78,9 @@ jobs:
 
       - run: npm install
 
+      - name: Construir aplicación para UI
+        run: npm run build
+
       - name: Instalar Chromium
         run: npx playwright install --with-deps chromium
 
