@@ -109,8 +109,8 @@ jobs:
           RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
         run: |
           if [ -z "$RENDER_DEPLOY_HOOK" ]; then
-            echo "Falta configurar el secreto RENDER_DEPLOY_HOOK"
-            exit 1
+            echo "::notice::RENDER_DEPLOY_HOOK no está configurado; se omite el despliegue a Render."
+            exit 0
           fi
 
           curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK"
