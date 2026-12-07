@@ -113,4 +113,8 @@ jobs:
             exit 0
           fi
 
-          curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK"
+          # Render deploy hooks accept a basic GET or POST request.
+          if ! curl --fail --silent --show-error "$RENDER_DEPLOY_HOOK"; then
+            echo "::error::Render rechazó el Deploy Hook. Verifica que RENDER_DEPLOY_HOOK sea la URL completa y vigente del servicio Reserva360-mini. Un 404 suele indicar que el hook fue regenerado o que su key/ID no coincide."
+            exit 1
+          fi
